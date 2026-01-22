@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>friend’ish – Snacks entre amis</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <style>
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Active nav link style */
+    .nav-link.active {
+      color: #6f4e37;
+      font-weight: 600;
+    }
+    
+    /* Custom animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-fadeInUp {
+      animation: fadeInUp 0.8s ease-out;
+    }
+    
+    /* Hover effect for menu items */
+    .menu-item {
+      transition: all 0.3s ease;
+    }
+    
+    .menu-item:hover {
+      transform: translateY(-5px);
+    }
+    
+    /* Custom shadow for cards */
+    .card-shadow {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    
+    /* Mobile menu styles */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease-out;
+    }
+    
+    .mobile-menu.open {
+      max-height: 300px;
+    }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            primary: '#6f4e37', /* brown */
+            secondary: '#c9a87a', /* light brown */
+            dark: '#1e1e1e',
+            light: '#f9f5f0'
+          },
+          animation: {
+            'fade-in': 'fadeIn 1s ease-in-out',
+            'slide-up': 'slideUp 0.5s ease-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+          },
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-dark font-poppins">
+
+  <!-- NAVBAR -->
+  <header class="fixed w-full z-50 bg-white/95 backdrop-blur-lg shadow-sm border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+      <div class="flex items-center">
+        <h1 class="text-2xl font-extrabold text-primary flex items-center">
+          <i class="fa-solid fa-utensils mr-2"></i> friend’ish
+        </h1>
+      </div>
+      
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex gap-8 font-medium items-center">
+        <a href="#home" class="nav-link hover:text-primary transition-colors duration-300 py-2">Accueil</a>
+        <a href="#about" class="nav-link hover:text-primary transition-colors duration-300 py-2">À propos</a>
+        <a href="#menu" class="nav-link hover:text-primary transition-colors duration-300 py-2">Menu</a>
+        <a href="#why" class="nav-link hover:text-primary transition-colors duration-300 py-2">Pourquoi nous?</a>
+        <a href="#contact" class="nav-link hover:text-primary transition-colors duration-300 py-2">Contact</a>
+        <a href="https://wa.me/212625055200" target="_blank" class="bg-primary text-white px-5 py-2 rounded-full hover:bg-secondary hover:scale-105 transition-all duration-300 flex items-center gap-2">
+          <i class="fa-brands fa-whatsapp"></i> Commander
+        </a>
+      </nav>
+      
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-button" class="md:hidden text-primary text-2xl">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+    
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu" class="mobile-menu md:hidden bg-white border-t border-gray-100">
+      <div class="flex flex-col px-6 py-4 space-y-4">
+        <a href="#home" class="nav-link hover:text-primary transition-colors duration-300 py-2 border-b border-gray-100">Accueil</a>
+        <a href="#about" class="nav-link hover:text-primary transition-colors duration-300 py-2 border-b border-gray-100">À propos</a>
+        <a href="#menu" class="nav-link hover:text-primary transition-colors duration-300 py-2 border-b border-gray-100">Menu</a>
+        <a href="#why" class="nav-link hover:text-primary transition-colors duration-300 py-2 border-b border-gray-100">Pourquoi nous?</a>
+        <a href="#contact" class="nav-link hover:text-primary transition-colors duration-300 py-2 border-b border-gray-100">Contact</a>
+        <a href="https://wa.me/212625055200" target="_blank" class="bg-primary text-white px-5 py-3 rounded-full hover:bg-secondary transition-all duration-300 text-center">
+          <i class="fa-brands fa-whatsapp mr-2"></i>Commander sur WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="bg-gradient-to-br from-primary to-secondary text-white min-h-screen flex items-center pt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-12 items-center py-10">
+      <div class="animate-fadeInUp">
+        <div class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
+          <span class="text-sm font-medium">🍟 Depuis 2026 à Berkane</span>
+        </div>
+        <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight">Les snacks ont meilleur goût <span class="text-secondary">entre amis</span> <i class="fa-solid fa-burger ml-2"></i></h2>
+        <p class="text-lg mb-8 opacity-95 leading-relaxed">Des snacks frais, croustillants et faits pour être partagés. Bienvenue chez <span class="font-semibold text-secondary">friend’ish</span>, l'endroit où les bons moments se créent autour de délicieuses collations.</p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="https://wa.me/212625055200" target="_blank" class="bg-white text-primary px-6 py-4 rounded-full font-semibold hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-xl"></i> Commander maintenant
+          </a>
+          <a href="#menu" class="border-2 border-white px-6 py-4 rounded-full hover:bg-white hover:text-primary transition-all duration-300 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-book-open"></i> Voir le menu
+          </a>
+        </div>
+        <div class="mt-10 flex items-center gap-4 text-sm">
+          <div class="flex items-center">
+            <i class="fa-solid fa-star text-yellow-300 mr-1"></i>
+            <i class="fa-solid fa-star text-yellow-300 mr-1"></i>
+            <i class="fa-solid fa-star text-yellow-300 mr-1"></i>
+            <i class="fa-solid fa-star text-yellow-300 mr-1"></i>
+            <i class="fa-solid fa-star text-yellow-300 mr-1"></i>
+          </div>
+          <span>4.9/5 (230+ avis)</span>
+        </div>
+      </div>
+      <div class="flex justify-center animate-fadeInUp">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Snack friend’ish" class="rounded-3xl shadow-2xl w-full max-w-md transform hover:scale-105 transition-transform duration-500" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <h3 class="text-4xl font-bold mb-4 text-primary">C’est quoi <span class="text-secondary">friend’ish</span> ?</h3>
+      <div class="w-24 h-1 bg-secondary mx-auto mb-6"></div>
+      <p class="text-center max-w-3xl mx-auto text-gray-600 text-lg leading-relaxed">
+        friend’ish, ce n’est pas juste des snacks. C’est des moments entre amis, des envies de nuit, et des saveurs fortes à partager à Berkane. 
+        Nous sélectionnons soigneusement nos ingrédients pour vous offrir une expérience gustative unique dans une ambiance chaleureuse et conviviale.
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8 mt-12">
+      <div class="bg-light p-8 rounded-3xl card-shadow menu-item text-center">
+        <div class="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+          <i class="fa-solid fa-heart text-primary text-2xl"></i>
+        </div>
+        <h4 class="text-xl font-bold mb-4">Fait avec passion</h4>
+        <p class="text-gray-600">Chaque recette est créée avec amour et attention aux détails pour réveiller vos papilles.</p>
+      </div>
+      
+      <div class="bg-light p-8 rounded-3xl card-shadow menu-item text-center">
+        <div class="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+          <i class="fa-solid fa-leaf text-primary text-2xl"></i>
+        </div>
+        <h4 class="text-xl font-bold mb-4">Ingrédients frais</h4>
+        <p class="text-gray-600">Nous utilisons uniquement des produits frais et de qualité pour garantir une expérience optimale.</p>
+      </div>
+      
+      <div class="bg-light p-8 rounded-3xl card-shadow menu-item text-center">
+        <div class="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+          <i class="fa-solid fa-users text-primary text-2xl"></i>
+        </div>
+        <h4 class="text-xl font-bold mb-4">Ambiance conviviale</h4>
+        <p class="text-gray-600">Un espace conçu pour vous permettre de passer d'agréables moments entre amis ou en famille.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="bg-light py-20 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12">
+        <h3 class="text-4xl font-bold mb-4 text-primary">Notre Menu <span class="text-secondary">🍟</span></h3>
+        <div class="w-24 h-1 bg-secondary mx-auto mb-6"></div>
+        <p class="text-center max-w-3xl mx-auto text-gray-600 text-lg">
+          Découvrez notre sélection de snacks savoureux, parfaits pour partager un moment entre amis.
+        </p>
+      </div>
+
+
+      <!-- MENU IMAGE -->
+      <div class="flex justify-center">
+        <div class="bg-white rounded-3xl card-shadow p-2 max-w-4xl overflow-hidden transform hover:scale-[1.02] transition-transform duration-500">
+          <img 
+            src="images/menuu.jpeg" 
+            alt="Menu friend’ish" 
+            class="rounded-2xl w-full"
+          />
+        </div>
+      </div>
+
+      <div class="mt-10 text-center">
+        <p class="text-gray-600 text-lg mb-8">
+          Consultez notre menu complet en image. Commandez facilement via WhatsApp en scannant le QR code ou en cliquant sur le bouton ci-dessous. 📲
+        </p>
+
+        <a 
+          href="https://wa.me/212625055200" 
+          target="_blank" 
+          class="inline-block bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-secondary hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+        >
+          <i class="fa-brands fa-whatsapp mr-2"></i> Commander sur WhatsApp
+        </a>
+        
+        <div class="mt-6 text-sm text-gray-500">
+          <p><i class="fa-solid fa-clock mr-2"></i>Ouvert de 10h à 23h tous les jours</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why" class="py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <h3 class="text-4xl font-bold mb-4 text-primary">Pourquoi choisir <span class="text-secondary">friend'ish</span> ?</h3>
+      <div class="w-24 h-1 bg-secondary mx-auto mb-6"></div>
+    </div>
+    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="menu-item p-6">
+        <div class="bg-primary/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+          <i class="fa-solid fa-fire text-primary text-3xl"></i>
+        </div>
+        <p class="font-bold text-lg mb-2 text-primary">Saveurs fortes</p>
+        <p class="text-gray-600">Des recettes uniques qui éveillent vos papilles</p>
+      </div>
+      <div class="menu-item p-6">
+        <div class="bg-primary/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+          <i class="fa-solid fa-people-group text-primary text-3xl"></i>
+        </div>
+        <p class="font-bold text-lg mb-2 text-primary">À partager</p>
+        <p class="text-gray-600">Des portions généreuses pour des moments conviviaux</p>
+      </div>
+      <div class="menu-item p-6">
+        <div class="bg-primary/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+          <i class="fa-solid fa-bolt text-primary text-3xl"></i>
+        </div>
+        <p class="font-bold text-lg mb-2 text-primary">Rapide & frais</p>
+        <p class="text-gray-600">Préparé sur commande pour une fraîcheur optimale</p>
+      </div>
+      <div class="menu-item p-6">
+        <div class="bg-primary/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+          <i class="fa-solid fa-coins text-primary text-3xl"></i>
+        </div>
+        <p class="font-bold text-lg mb-2 text-primary">Prix accessibles</p>
+        <p class="text-gray-600">Qualité premium à des prix raisonnables</p>
+      </div>
+    </div>
+    
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="bg-gradient-to-br from-primary to-secondary text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+      <h3 class="text-4xl font-bold mb-6">Nous contacter 📍</h3>
+      <div class="w-24 h-1 bg-white mx-auto mb-8"></div>
+      
+      <div class="grid md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
+        <div class="text-left">
+          <div class="mb-8">
+            <p class="mb-2 text-xl font-semibold flex items-center gap-3">
+              <i class="fa-solid fa-location-dot text-secondary"></i> Adresse
+            </p>
+            <p class="text-lg opacity-90">📍 Berkane, Maroc</p>
+          </div>
+          
+          <div class="mb-8">
+            <p class="mb-2 text-xl font-semibold flex items-center gap-3">
+              <i class="fa-brands fa-whatsapp text-secondary"></i> WhatsApp
+            </p>
+            <p class="text-lg opacity-90">💬 <a href="https://wa.me/212625055200" target="_blank" class="underline font-semibold hover:text-secondary transition-colors duration-300">06 25 05 52 00</a></p>
+          </div>
+          
+          <div class="mb-8">
+            <p class="mb-2 text-xl font-semibold flex items-center gap-3">
+              <i class="fa-solid fa-clock text-secondary"></i> Horaires
+            </p>
+            <p class="text-lg opacity-90">⏰ Tous les jours de 10h à 23h</p>
+          </div>
+          
+          <div>
+            <p class="mb-4 text-xl font-semibold">Suivez-nous sur les réseaux</p>
+            <div class="flex gap-6 text-2xl">
+              <a href="https://www.instagram.com/friend_ish00" class="hover:text-secondary transition-colors duration-300">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="https://www.facebook.com/share/1D3QqCktu3/?mibextid=wwXIfr" class="hover:text-secondary transition-colors duration-300">
+                <i class="fa-brands fa-facebook"></i>
+              </a>
+              <a href="#" class="hover:text-secondary transition-colors duration-300">
+                <i class="fa-brands fa-tiktok"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- QR CODE -->
+        <div class="flex flex-col items-center">
+          <div class="bg-white p-6 rounded-3xl card-shadow mb-6">
+            <img 
+              src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/212625055200" 
+              alt="QR Code WhatsApp friend’ish" 
+              class="w-48 h-48"
+            />
+          </div>
+          <p class="text-lg mb-8">Scannez le QR code pour commander directement sur WhatsApp 📲</p>
+          
+          <a 
+            href="https://wa.me/212625055200" 
+            target="_blank" 
+            class="bg-white text-primary px-8 py-4 rounded-full font-semibold hover:bg-secondary hover:text-white hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
+          >
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span>Commander maintenant</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="font-bold text-2xl mb-4 text-primary">friend’ish</h3>
+          <p class="text-gray-400">Snacks entre amis • Berkane</p>
+          <p class="text-gray-400 mt-4">L'endroit parfait pour partager de délicieux moments avec ceux que vous aimez.</p>
+        </div>
+        
+        <div>
+          <h4 class="font-bold text-lg mb-4">Liens rapides</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#home" class="hover:text-primary transition-colors duration-300">Accueil</a></li>
+            <li><a href="#menu" class="hover:text-primary transition-colors duration-300">Menu</a></li>
+            <li><a href="#about" class="hover:text-primary transition-colors duration-300">À propos</a></li>
+            <li><a href="#contact" class="hover:text-primary transition-colors duration-300">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-bold text-lg mb-4">Heures d'ouverture</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li>Lundi - Dimanche: 10h - 23h</li>
+            <li>Service en continu</li>
+            <li>Livraison disponible</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-8 pt-6 text-center text-gray-400 text-sm">
+        <p>&copy; <span id="current-year"></span> friend'ish. Tous droits réservés. | Conçu avec <i class="fa-solid fa-heart text-red-500"></i> à Berkane</p>
+    </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile menu toggle
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    mobileMenuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      const icon = mobileMenuButton.querySelector('i');
+      if (mobileMenu.classList.contains('open')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      } else {
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      }
+    });
+    
+    // Close mobile menu when clicking on a link
+    const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        const icon = mobileMenuButton.querySelector('i');
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      });
+    });
+    
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    window.addEventListener('scroll', () => {
+      let current = '';
+      const scrollPosition = window.scrollY + 100;
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        
+        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+    
+    // Initialize active link on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const homeLink = document.querySelector('a[href="#home"]');
+      if (homeLink) homeLink.classList.add('active');
+    });
+    
+    // Simple category filtering (for demonstration)
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    categoryButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove active class from all buttons
+        categoryButtons.forEach(btn => {
+          btn.classList.remove('bg-primary', 'text-white');
+          btn.classList.add('bg-white', 'text-primary', 'border', 'border-primary');
+        });
+        
+        // Add active class to clicked button
+        button.classList.remove('bg-white', 'text-primary', 'border', 'border-primary');
+        button.classList.add('bg-primary', 'text-white');
+        
+        // In a real implementation, this would filter menu items
+        // For now, we'll just show an alert
+        if (button.textContent !== 'Tous') {
+          alert(`Fonctionnalité de filtrage "${button.textContent}" en développement! Dans une version complète, cela filtrerait les éléments du menu.`);
+        }
+      });
+    });
+    
+    // Add hover effect to menu items
+    const menuItems = document.querySelectorAll('.menu-item');
+    menuItems.forEach(item => {
+      item.addEventListener('mouseenter', () => {
+        item.style.transform = 'translateY(-5px)';
+      });
+      
+      item.addEventListener('mouseleave', () => {
+        item.style.transform = 'translateY(0)';
+      });
+    });
+  </script>
+
+</body>
+</html>
